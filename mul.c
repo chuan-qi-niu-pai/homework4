@@ -22,6 +22,48 @@ int is_mul(int M, int N, int A[N][M], int B[M][N], int C[N][N]);
 char mul_submit_desc[] = "Multiply submission";
 void mul_submit(int M, int N, int A[N][M], int B[M][N], int C[N][N])
 {
+    int i, k, ii, jj, kk;
+    int a, t0, t1, t2, t3, t4, t5, t6, t7;
+
+    for (ii = 0; ii < N; ii += 8) {
+        for (jj = 0; jj < N; jj += 8) {
+            for (kk = 0; kk < M; kk += 8) {
+                for (i = ii; i < ii + 8; i++) {
+                    if (kk == 0) {
+                        t0 = t1 = t2 = t3 = t4 = t5 = t6 = t7 = 0;
+                    } else {
+                        t0 = C[i][jj];
+                        t1 = C[i][jj + 1];
+                        t2 = C[i][jj + 2];
+                        t3 = C[i][jj + 3];
+                        t4 = C[i][jj + 4];
+                        t5 = C[i][jj + 5];
+                        t6 = C[i][jj + 6];
+                        t7 = C[i][jj + 7];
+                    }
+                    for (k = kk; k < kk + 8; k++) {
+                        a = A[i][k];
+                        t0 += a * B[k][jj];
+                        t1 += a * B[k][jj + 1];
+                        t2 += a * B[k][jj + 2];
+                        t3 += a * B[k][jj + 3];
+                        t4 += a * B[k][jj + 4];
+                        t5 += a * B[k][jj + 5];
+                        t6 += a * B[k][jj + 6];
+                        t7 += a * B[k][jj + 7];
+                    }
+                    C[i][jj] = t0;
+                    C[i][jj + 1] = t1;
+                    C[i][jj + 2] = t2;
+                    C[i][jj + 3] = t3;
+                    C[i][jj + 4] = t4;
+                    C[i][jj + 5] = t5;
+                    C[i][jj + 6] = t6;
+                    C[i][jj + 7] = t7;
+                }
+            }
+        }
+    }
 }
 
 /*
@@ -44,9 +86,8 @@ void mul(int M, int N, int A[N][M], int B[M][N], int C[N][N])
 
 /*
  * registerFunctions - This function registers your multiply functions
- *     with the driver. At runtime, the driver will evaluate each of the
- *     registered functions and summarize their performance. This is a
- *     handy way to experiment with different multiply strategies.
+ *     with the driver.  At runtime, the driver will evaluate each of the
+ *     registered functions and summarize the results.
  */
 void registerFunctions()
 {
